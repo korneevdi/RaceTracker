@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Tracker</title>
+</head>
+<body>
+
+<h1>Race Tracker</h1>
+
+<h2>Upcoming races</h2>
+
+<div id="races">
+    Loading races...
+</div>
+
+<script>
+    async function loadRaces() {
+        const container = document.getElementById("races");
+
+        try {
+            const response = await fetch("/api/races");
+
+            if (!response.ok) {
+                throw new Error("Failed to load races");
+            }
+
+            const races = await response.json();
+
+            container.replaceChildren();
+
+            if (races.length === 0) {
+                container.textContent = "No races found";
+                return;
+            }
+
+            races.forEach(race => {
+                const item = document.createElement("div");
+
+                const link = document.createElement("a");
+                link.href = `/race.html?id=${race.id}`;
+                link.textContent = race.name;
+
+                const details = document.createElement("p");
+                details.textContent =
+                    `${race.location} | ${race.distanceKm} km`;
+
+                item.append(link, details);
+                container.appendChild(item);
+            });
+
+        } catch (error) {
+            container.textContent = "Could not load races.";
+            console.error(error);
+        }
+    }
+
+    loadRaces();
+</script>
+
+</body>
+</html>
