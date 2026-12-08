@@ -41,10 +41,10 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- DB migration management -->
+        <!-- Flyway integration for Spring Boot 4 -->
         <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
         </dependency>
 
         <!-- PostgreSQL support for Flyway -->
