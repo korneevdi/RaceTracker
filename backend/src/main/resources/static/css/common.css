@@ -1,0 +1,148 @@
+:root {
+    --color-background: #f3f4f6;
+    --color-surface: #ffffff;
+    --color-primary: #a3e635;
+    --color-primary-dark: #84cc16;
+    --color-text: #111827;
+    --color-text-muted: #6b7280;
+    --color-border: #e5e7eb;
+
+    --color-dark: #111827;
+    --color-dark-surface: #1f2937;
+
+    --border-radius: 12px;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* Header */
+
+.app-header {
+    background-color: var(--color-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.header-content {
+    max-width: 1850px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: var(--color-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-dark);
+}
+
+.brand-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.brand-name {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+
+    color: #d1d5db;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.header-button:hover {
+    background-color: var(--color-dark-surface);
+    color: #ffffff;
+}
+
+.header-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.language-button {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.language-button svg:last-child {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        padding: 0 16px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+}

@@ -4,60 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Race Tracker</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
 
-<h1>Race Tracker</h1>
+<div id="app-header"></div>
 
-<h2>Upcoming races</h2>
+<main class="dashboard-container">
 
-<div id="races">
-    Loading races...
-</div>
+    <section class="dashboard-intro">
+        <h1>Upcoming races</h1>
+        <p>Discover and track upcoming running events</p>
+    </section>
 
-<script>
-    async function loadRaces() {
-        const container = document.getElementById("races");
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <span class="stat-label">Total races</span>
+            <span class="stat-value" id="total-races">0</span>
+        </div>
+    </section>
 
-        try {
-            const response = await fetch("/api/races");
+    <section class="races-section">
+        <div class="section-heading">
+            <h2>All races</h2>
+        </div>
 
-            if (!response.ok) {
-                throw new Error("Failed to load races");
-            }
+        <div id="races" class="races-grid">
+            Loading races...
+        </div>
+    </section>
 
-            const races = await response.json();
+</main>
 
-            container.replaceChildren();
-
-            if (races.length === 0) {
-                container.textContent = "No races found";
-                return;
-            }
-
-            races.forEach(race => {
-                const item = document.createElement("div");
-
-                const link = document.createElement("a");
-                link.href = `/race.html?id=${race.id}`;
-                link.textContent = race.name;
-
-                const details = document.createElement("p");
-                details.textContent =
-                    `${race.location} | ${race.distanceKm} km`;
-
-                item.append(link, details);
-                container.appendChild(item);
-            });
-
-        } catch (error) {
-            container.textContent = "Could not load races.";
-            console.error(error);
-        }
-    }
-
-    loadRaces();
-</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="/js/header.js"></script>
+<script src="/js/dashboard.js"></script>
 
 </body>
 </html>
