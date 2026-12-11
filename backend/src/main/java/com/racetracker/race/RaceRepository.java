@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface RaceRepository extends JpaRepository<Race, Long> {
 
-    List<Race> findAllByOrderByStartTimeAsc();
+    List<Race> findAllByOrderByDistanceKmDesc();
 }

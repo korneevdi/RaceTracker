@@ -16,7 +16,7 @@ public class RaceService {
     }
 
     public List<RaceResponse> findAll() {
-        return raceRepository.findAllByOrderByStartTimeAsc()
+        return raceRepository.findAllByOrderByDistanceKmDesc()
                 .stream()
                 .map(this::toResponse)
                 .toList();
@@ -36,7 +36,6 @@ public class RaceService {
         return new RaceResponse(
                 race.getId(),
                 race.getName(),
-                race.getLocation(),
                 race.getStartTime(),
                 race.getDistanceKm()
         );

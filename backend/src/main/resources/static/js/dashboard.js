@@ -1,57 +1,86 @@
-const racesContainer = document.getElementById("races");
-const totalRaces = document.getElementById("total-races");
+const eventsContainer = document.getElementById("events");
+const totalEvents = document.getElementById("total-events");
 
-async function loadRaces() {
+async function loadEvents() {
     try {
-        const response = await fetch("/api/races");
+        const response = await fetch("/api/events");
 
         if (!response.ok) {
-            throw new Error("Failed to load races");
+            throw new Error("Failed to load events");
         }
 
-        const races = await response.json();
+        const events = await response.json();
 
-        racesContainer.innerHTML = "";
-        totalRaces.textContent = races.length;
+        eventsContainer.innerHTML = "";
+        totalEvents.textContent = events.length;
 
-        races.forEach(race => {
+        events.forEach(event => {
             const card = document.createElement("a");
 
             card.className = "race-card";
-            card.href = `/race.html?id=${race.id}`;
+            card.href = `/event.html?id=${event.id}`;
 
-            const date = new Date(race.startTime);
+            // Get all race dates
+            const raceDates = event.races
+                .filter(race => race.startTime)
+                .map(race => new Date(race.startTime))
+                .sort((a, b) => a - b);
 
-            card.innerHTML = `
-                <div class="race-card-header">
-                    <h3>${race.name}</h3>
+            // Get the earliest and latest dates
+            let dateRange = "Date to be announced";
+
+            if (raceDates.length > 0) {
+                const earliestDate = raceDates[0].toLocaleDateString();
+                const latestDate = raceDates[raceDates.length - 1].toLocaleDateString();
+
+                dateRange = earliestDate === latestDate
+                    ? earliestDate
+                    : `${earliestDate} → ${latestDate}`;
+            }
+
+            // Sort distances from largest to smallest
+            const distances = [...event.races]
+                .sort((a, b) => Number(b.distanceKm) - Number(a.distanceKm));
+
+            const distancesHtml = distances.length > 0
+                ? distances.map(race => `
                     <span class="race-distance">
                         ${race.distanceKm} km
                     </span>
+                `).join("")
+                : "<span>No races announced yet</span>";
+
+            card.innerHTML = `
+                <div class="race-card-main">
+                    <h3>${event.name}</h3>
+
+                    <div class="race-card-info">
+                        <div>
+                            <i data-lucide="map-pin"></i>
+                            <span>${event.location}</span>
+                        </div>
+
+                        <div>
+                            <i data-lucide="calendar"></i>
+                            <span>${dateRange}</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="race-card-info">
-                    <div>
-                        <i data-lucide="map-pin"></i>
-                        <span>${race.location}</span>
-                    </div>
-
-                    <div>
-                        <i data-lucide="calendar"></i>
-                        <span>${date.toLocaleDateString()}</span>
-                    </div>
+                <div class="event-distances">
+                    ${distancesHtml}
                 </div>
             `;
 
-            racesContainer.appendChild(card);
+            eventsContainer.appendChild(card);
         });
 
         lucide.createIcons();
 
     } catch (error) {
-        console.error("Error loading races:", error);
-        racesContainer.textContent = "Could not load races.";
+        console.error("Error loading events:", error);
+        eventsContainer.textContent = "Could not load events.";
     }
 }
 
-loadRaces();
+loadEvents();

@@ -146,3 +146,55 @@ button {
         gap: 4px;
     }
 }
+
+/* Language dropdown */
+
+.language-menu {
+    position: relative;
+}
+
+.language-dropdown {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    min-width: 150px;
+    padding: 6px;
+
+    background-color: var(--color-dark-surface);
+    border: 1px solid #374151;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    z-index: 200;
+}
+
+.language-dropdown.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.language-option {
+    width: 100%;
+    padding: 10px 12px;
+
+    text-align: left;
+
+    color: #d1d5db;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.language-option:hover {
+    background-color: #374151;
+    color: #ffffff;
+}

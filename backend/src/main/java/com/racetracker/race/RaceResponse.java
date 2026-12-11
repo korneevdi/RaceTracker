@@ -6,7 +6,6 @@ import java.time.OffsetDateTime;
 public record RaceResponse(
         Long id,
         String name,
-        String location,
         OffsetDateTime startTime,
         BigDecimal distanceKm
 ) {

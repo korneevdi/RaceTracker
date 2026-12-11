@@ -9,13 +9,34 @@
     </a>
 
     <nav class="header-actions">
-      <button class="header-button language-button"
-              type="button"
-              aria-label="Change language">
-        <i data-lucide="globe"></i>
-        <span>EN</span>
-        <i data-lucide="chevron-down"></i>
-      </button>
+      <div class="language-menu">
+        <button class="header-button language-button"
+                type="button"
+                aria-label="Change language"
+                aria-expanded="false"
+                aria-controls="language-dropdown">
+
+          <i data-lucide="globe"></i>
+          <span id="current-language">EN</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+
+        <div class="language-dropdown" id="language-dropdown">
+
+          <button class="language-option" type="button" data-language="EN">
+            English
+          </button>
+
+          <button class="language-option" type="button" data-language="RU">
+            Русский
+          </button>
+
+          <button class="language-option" type="button" data-language="DE">
+            Deutsch
+          </button>
+
+        </div>
+      </div>
 
       <button class="header-button"
               type="button"

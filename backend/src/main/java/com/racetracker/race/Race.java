@@ -1,5 +1,6 @@
 package com.racetracker.race;
 
+import com.racetracker.event.Event;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -16,16 +17,17 @@ public class Race {
     @Column(name = "name", nullable = false, length = 150)
     private String name;
 
-    @Column(name = "location", nullable = false, length = 200)
-    private String location;
-
     @Column(name = "start_time", nullable = false)
     private OffsetDateTime startTime;
 
     @Column(name = "distance_km", nullable = false, precision = 6, scale = 3)
     private BigDecimal distanceKm;
 
-    protected Race() {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "event_id", nullable = false)
+    private Event event;
+
+    public Race() {
     }
 
     public Long getId() {
@@ -36,15 +38,15 @@ public class Race {
         return name;
     }
 
-    public String getLocation() {
-        return location;
-    }
-
     public OffsetDateTime getStartTime() {
         return startTime;
     }
 
     public BigDecimal getDistanceKm() {
         return distanceKm;
+    }
+
+    public Event getEvent() {
+        return event;
     }
 }

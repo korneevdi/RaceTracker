@@ -1,10 +1,10 @@
+/* Dashboard */
+
 .dashboard-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 24px;
 }
-
-/* Page introduction */
 
 .dashboard-intro {
     margin-bottom: 32px;
@@ -23,7 +23,7 @@
     font-size: 16px;
 }
 
-/* Statistics */
+/* Dashboard statistics */
 
 .dashboard-stats {
     display: grid;
@@ -57,7 +57,7 @@
     font-weight: 700;
 }
 
-/* Races section */
+/* Events section */
 
 .races-section {
     margin-top: 20px;
@@ -72,18 +72,6 @@
     font-size: 22px;
 }
 
-/* Responsive layout */
-
-@media (max-width: 600px) {
-    .dashboard-container {
-        padding: 28px 16px;
-    }
-
-    .dashboard-intro h1 {
-        font-size: 26px;
-    }
-}
-
 .races-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -92,8 +80,10 @@
 
 .race-card {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     gap: 20px;
+    cursor: pointer;
 
     padding: 24px;
     background-color: var(--color-surface);
@@ -102,6 +92,8 @@
     box-shadow: var(--shadow);
 
     color: var(--color-text);
+    text-align: left;
+    text-decoration: none;
 
     transition:
         transform 0.2s ease,
@@ -117,17 +109,28 @@
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
 }
 
-.race-card-header {
+.race-card-main {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+    flex: 1;
+    min-width: 0;
 }
 
-.race-card-header h3 {
+.race-card-main h3 {
     margin: 0;
     font-size: 19px;
     font-weight: 700;
+    text-align: left;
+}
+
+.event-distances {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .race-distance {
@@ -140,15 +143,18 @@
 
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .race-card-info {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
 
     color: var(--color-text-muted);
     font-size: 14px;
+    text-align: left;
 }
 
 .race-card-info div {
@@ -161,6 +167,31 @@
     width: 17px;
     height: 17px;
     flex-shrink: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 28px 16px;
+    }
+
+    .dashboard-intro h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .race-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .event-distances {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
 }
 
 @media (hover: none) {
