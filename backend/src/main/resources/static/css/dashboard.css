@@ -59,7 +59,7 @@
 
 /* Events section */
 
-.races-section {
+.events-section {
     margin-top: 20px;
 }
 
@@ -72,13 +72,13 @@
     font-size: 22px;
 }
 
-.races-grid {
+.events-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 20px;
 }
 
-.race-card {
+.event-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -102,14 +102,14 @@
         background-color 0.2s ease;
 }
 
-.race-card:hover {
+.event-card:hover {
     transform: translateY(-4px);
     border-color: var(--color-primary-dark);
     background-color: #fbfff5;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
 }
 
-.race-card-main {
+.event-card-main {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -118,11 +118,34 @@
     min-width: 0;
 }
 
-.race-card-main h3 {
+.event-card-main h3 {
     margin: 0;
     font-size: 19px;
     font-weight: 700;
     text-align: left;
+}
+
+.event-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: left;
+}
+
+.event-card-info div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.event-card-info svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
 }
 
 .event-distances {
@@ -146,29 +169,6 @@
     white-space: nowrap;
 }
 
-.race-card-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-
-    color: var(--color-text-muted);
-    font-size: 14px;
-    text-align: left;
-}
-
-.race-card-info div {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.race-card-info svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
-
 /* Responsive layout */
 
 @media (max-width: 600px) {
@@ -182,7 +182,7 @@
 }
 
 @media (max-width: 420px) {
-    .race-card {
+    .event-card {
         align-items: flex-start;
         flex-direction: column;
     }
@@ -195,7 +195,7 @@
 }
 
 @media (hover: none) {
-    .race-card:hover {
+    .event-card:hover {
         transform: none;
     }
 }

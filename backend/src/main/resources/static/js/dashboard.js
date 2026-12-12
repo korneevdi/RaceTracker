@@ -17,7 +17,7 @@ async function loadEvents() {
         events.forEach(event => {
             const card = document.createElement("a");
 
-            card.className = "race-card";
+            card.className = "event-card";
             card.href = `/event.html?id=${event.id}`;
 
             // Get all race dates
@@ -51,10 +51,10 @@ async function loadEvents() {
                 : "<span>No races announced yet</span>";
 
             card.innerHTML = `
-                <div class="race-card-main">
+                <div class="event-card-main">
                     <h3>${event.name}</h3>
 
-                    <div class="race-card-info">
+                    <div class="event-card-info">
                         <div>
                             <i data-lucide="map-pin"></i>
                             <span>${event.location}</span>
