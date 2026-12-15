@@ -11,14 +11,79 @@
 
 <div id="app-header"></div>
 
-<a href="/" class="back-button">
-  <i data-lucide="arrow-left"></i>
-  <span>Back to dashboard</span>
-</a>
+<main class="event-page">
 
-<main class="event-container">
-  <h1 id="event-name">Loading...</h1>
-  <div id="event-details"></div>
+  <a href="/" class="back-button">
+    <i data-lucide="arrow-left"></i>
+    <span>Back to dashboard</span>
+  </a>
+
+  <div class="event-layout">
+
+    <aside class="event-sidebar">
+
+      <div class="sidebar-heading">EVENT MENU</div>
+
+      <nav class="event-navigation">
+        <a href="#" class="event-navigation-link active" id="event-overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </a>
+
+        <a href="#" class="event-navigation-link" id="event-courses">
+          <i data-lucide="route"></i>
+          <span>Courses</span>
+        </a>
+
+        <a href="#" class="event-navigation-link" id="event-participants">
+          <i data-lucide="users"></i>
+          <span>Participants</span>
+        </a>
+
+        <a href="#" class="event-navigation-link" id="event-tracking">
+          <i data-lucide="radio-tower"></i>
+          <span>Live Tracking</span>
+        </a>
+
+        <a href="#" class="event-navigation-link" id="event-results">
+          <i data-lucide="trophy"></i>
+          <span>Results</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="event-content">
+
+      <header class="event-heading">
+        <div>
+          <span class="page-label">EVENT OVERVIEW</span>
+          <h1 id="event-name">Loading...</h1>
+          <p class="event-location" id="event-location"></p>
+        </div>
+      </header>
+
+      <section class="event-info-section">
+        <h2>Event information</h2>
+
+        <div class="event-info-grid">
+          <div class="event-info-card">
+            <span class="info-label">Total races</span>
+            <span class="info-value" id="race-count">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="event-races-section">
+        <h2>Available races</h2>
+        <div id="event-races" class="event-races">
+          Loading races...
+        </div>
+      </section>
+
+    </section>
+
+  </div>
+
 </main>
 
 <script src="https://unpkg.com/lucide@latest"></script>

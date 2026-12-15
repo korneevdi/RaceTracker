@@ -1,13 +1,29 @@
+/* Main layout */
+
+.event-page {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.event-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+/* Back button */
+
 .back-button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background-color: red;
 
     padding: 10px 16px;
-    margin: 10px 16px;
+    margin-bottom: 24px;
 
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 10px;
 
@@ -16,19 +32,230 @@
     font-weight: 600;
     text-decoration: none;
 
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
 }
 
 .back-button:hover {
     background-color: #ecfccb;
     border-color: var(--color-primary);
-    color: #365314;
 }
 
 .back-button svg {
     width: 18px;
     height: 18px;
+}
+
+/* Sidebar */
+
+.event-sidebar {
+    position: sticky;
+    top: 24px;
+
+    padding: 20px 12px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.sidebar-heading {
+    padding: 0 12px;
+    margin-bottom: 16px;
+
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.event-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.event-navigation-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.event-navigation-link:hover {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.event-navigation-link.active {
+    background-color: #ecfccb;
+    color: #365314;
+}
+
+.event-navigation-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Main content */
+
+.event-content {
+    min-width: 0;
+}
+
+.event-heading {
+    padding: 28px;
+    margin-bottom: 28px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.page-label {
+    color: var(--color-primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.event-heading h1 {
+    margin: 10px 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.event-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* Event information */
+
+.event-info-section,
+.event-races-section {
+    margin-bottom: 32px;
+}
+
+.event-info-section h2,
+.event-races-section h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.event-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.event-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.info-label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.info-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Race list */
+
+.event-races {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.event-race-card {
+    padding: 20px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.event-race-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.event-race-card p {
+    margin: 6px 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    .event-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .event-sidebar {
+        position: static;
+    }
+
+    .event-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .event-navigation-link {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .event-page {
+        padding: 20px 16px;
+    }
+
+    .event-heading {
+        padding: 20px;
+    }
+
+    .event-heading h1 {
+        font-size: 24px;
+    }
+
+    .event-navigation-link {
+        font-size: 13px;
+    }
 }
