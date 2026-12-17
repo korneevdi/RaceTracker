@@ -55,6 +55,7 @@ public class EventService {
                 event.getName(),
                 event.getCountry(),
                 event.getLocation(),
+                event.getDescription(),
                 races
         );
     }

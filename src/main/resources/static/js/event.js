@@ -4,6 +4,7 @@ async function loadEvent() {
     const name = document.getElementById("event-name");
     const location = document.getElementById("event-location");
     const racesContainer = document.getElementById("event-races");
+    const description = document.getElementById("event-description");
 
     if (!id) {
         name.textContent = "Invalid event ID";
@@ -14,6 +15,9 @@ async function loadEvent() {
         const event = await fetchEvent(id);
 
         renderEventHeading(event);
+
+        description.textContent =
+            event.description ?? "No description...";
 
         const races = event.races ?? [];
 
@@ -44,7 +48,8 @@ async function loadEvent() {
     } catch (error) {
           name.textContent = "Event not found";
           location.textContent = "";
-          racesContainer.textContent = "Could not load event information.";
+          racesContainer.textContent = "Could not load event information";
+          description.textContent = "";
 
           console.error("Error loading event:", error);
     }

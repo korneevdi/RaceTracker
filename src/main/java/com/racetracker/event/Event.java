@@ -23,6 +23,9 @@ public class Event {
     @Column(name = "location", nullable = false, length = 200)
     private String location;
 
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
     @OneToMany(mappedBy = "event")
     private List<Race> races = new ArrayList<>();;
 
@@ -40,6 +43,10 @@ public class Event {
 
     public String getLocation() {
         return location;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public List<Race> getRaces() {

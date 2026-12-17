@@ -13,6 +13,8 @@ public record EventResponse(
 
         String location,
 
+        String description,
+
         List<RaceResponse> races
 ) {
 }
