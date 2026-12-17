@@ -9,6 +9,8 @@ public record EventResponse(
 
         String name,
 
+        String country,
+
         String location,
 
         List<RaceResponse> races

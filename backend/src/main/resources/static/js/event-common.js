@@ -29,6 +29,7 @@ async function fetchEvent(id) {
 
 function renderEventHeading(event) {
     const name = document.getElementById("event-name");
+    const country = document.getElementById("event-country");
     const location = document.getElementById("event-location");
 
     if(name) {
@@ -36,7 +37,7 @@ function renderEventHeading(event) {
     }
 
     if(location) {
-        location.textContent = event.location;
+        location.textContent = `${event.location}, ${event.country}`;
     }
 
     document.title = `${event.name} | Race Tracker`;

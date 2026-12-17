@@ -57,7 +57,7 @@ async function loadEvents() {
                     <div class="event-card-info">
                         <div>
                             <i data-lucide="map-pin"></i>
-                            <span>${event.location}</span>
+                            <span>${event.location}, ${event.country}</span>
                         </div>
 
                         <div>

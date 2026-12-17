@@ -53,6 +53,7 @@ public class EventService {
         return new EventResponse(
                 event.getId(),
                 event.getName(),
+                event.getCountry(),
                 event.getLocation(),
                 races
         );

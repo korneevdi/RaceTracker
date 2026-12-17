@@ -17,6 +17,9 @@ public class Event {
     @Column(name = "name", nullable = false, length = 150)
     private String name;
 
+    @Column(name = "country", nullable = false, length = 100)
+    private String country;
+
     @Column(name = "location", nullable = false, length = 200)
     private String location;
 
@@ -29,6 +32,10 @@ public class Event {
 
     public String getName() {
         return name;
+    }
+
+    public String getCountry() {
+        return country;
     }
 
     public String getLocation() {
