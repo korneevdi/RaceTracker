@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event live tracking</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/event.css">
+</head>
+<body>
+
+<div id="app-header"></div>
+
+<main class="event-page">
+
+    <a href="/" class="back-button">
+        <i data-lucide="arrow-left"></i>
+        <span>Back to dashboard</span>
+    </a>
+
+    <div class="event-layout">
+
+        <div id="app-event-sidebar"></div>
+
+        <section class="event-content">
+
+            <div>
+                <header class="event-heading">
+                    <span class="page-label">LIVE TRACKING</span>
+                    <h1 id="event-name">Loading...</h1>
+                    <p class="event-location" id="event-location"></p>
+                </header>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="/js/header.js"></script>
+<script src="/js/event-common.js"></script>
+<script src="/js/event-sidebar.js"></script>
+
+<script>
+    initEventPage()
+</script>
+
+</body>
+</html>
