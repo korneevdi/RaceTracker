@@ -19,7 +19,8 @@ async function loadEvent() {
         description.textContent =
             event.description ?? "No description...";
 
-        const races = event.races ?? [];
+        const races = [...(event.races ?? [])]
+            .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
         racesContainer.innerHTML = "";
 
