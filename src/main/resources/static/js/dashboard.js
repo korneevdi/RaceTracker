@@ -17,7 +17,7 @@ async function loadEvents() {
         events.forEach(event => {
             const card = document.createElement("a");
 
-            card.className = "event-card";
+            card.className = "clickable-card event-card";
             card.href = `/event.html?id=${event.id}`;
 
             // Get all race dates

@@ -11,17 +11,43 @@ function getEventId() {
     return id;
 }
 
+// Get and validate race id
+
+function getRaceId() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("raceId");
+
+    if (!id || !/^[1-9]\d*$/.test(id)) {
+        return null;
+    }
+
+    return id;
+}
+
 
 // Get event as JSON from backend
 
-async function fetchEvent(id) {
-    const response = await fetch(`/api/events/${id}`);
+const eventCache = new Map();
 
-    if (!response.ok) {
-        throw new Error("Event not found");
+async function fetchEvent(id) {
+    if (!eventCache.has(id)) {
+        const request = fetch(`/api/events/${id}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Event not found");
+                }
+
+                return response.json();
+            })
+            .catch(error => {
+                eventCache.delete(id);
+                throw error;
+            });
+
+        eventCache.set(id, request);
     }
 
-    return await response.json();
+    return await eventCache.get(id);
 }
 
 

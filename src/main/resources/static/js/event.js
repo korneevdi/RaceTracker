@@ -28,8 +28,9 @@ async function loadEvent() {
             racesContainer.textContent = "No races announced yet.";
         } else {
             races.forEach(race => {
-                const raceCard = document.createElement("div");
-                raceCard.className = "event-race-card";
+                const raceCard = document.createElement("a");
+                raceCard.className = "clickable-card event-race-card";
+                raceCard.href = `/event-courses.html?id=${event.id}&raceId=${race.id}`;
 
                 const raceName = document.createElement("h3");
                 raceName.textContent = race.name;

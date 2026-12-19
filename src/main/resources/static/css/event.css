@@ -110,6 +110,72 @@
     flex-shrink: 0;
 }
 
+/* Courses dropdown */
+
+.event-navigation-dropdown {
+    position: relative;
+}
+
+.event-dropdown-trigger {
+    appearance: none;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.event-navigation-link.event-dropdown-trigger {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.event-dropdown-trigger:hover {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.event-dropdown-trigger span {
+    flex: 1;
+    text-align: left;
+}
+
+.event-dropdown-trigger svg:last-child {
+    width: 14px;
+    height: 14px;
+}
+
+.event-navigation-submenu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0 4px 24px;
+}
+
+.event-navigation-dropdown.open .event-navigation-submenu {
+    display: flex;
+}
+
+.event-course-link {
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.event-course-link:hover {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.event-course-link.active {
+    background-color: #ecfccb;
+    color: #365314;
+}
+
 /* Main content */
 
 .event-content {
@@ -181,13 +247,12 @@
     gap: 16px;
 }
 
-.event-race-card {
-    padding: 20px;
 
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+/* Race cards */
+
+.event-race-card {
+    display: block;
+    padding: 20px;
 }
 
 .event-race-card h3 {

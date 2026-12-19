@@ -8,10 +8,22 @@
             <span>Overview</span>
         </a>
 
-        <a href="/event-courses.html" class="event-navigation-link">
-            <i data-lucide="route"></i>
-            <span>Courses</span>
-        </a>
+        <div class="event-navigation-dropdown">
+
+            <button type="button"
+                    class="event-navigation-link event-dropdown-trigger"
+                    aria-expanded="false"
+                    aria-controls="event-course-links">
+                <i data-lucide="route"></i>
+                <span>Courses</span>
+                <i data-lucide="chevron-down"></i>
+            </button>
+
+            <div id="event-course-links"
+                 class="event-navigation-submenu">
+            </div>
+
+        </div>
 
         <a href="/event-registration.html" class="event-navigation-link">
             <i data-lucide="clipboard-list"></i>
