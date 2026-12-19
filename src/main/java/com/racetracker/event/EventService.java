@@ -46,7 +46,8 @@ public class EventService {
                         race.getId(),
                         race.getName(),
                         race.getStartTime(),
-                        race.getDistanceKm()
+                        race.getDistanceKm(),
+                        race.getHasClusters()
                 ))
                 .toList();
 

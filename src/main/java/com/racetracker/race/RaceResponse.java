@@ -7,6 +7,7 @@ public record RaceResponse(
         Long id,
         String name,
         OffsetDateTime startTime,
-        BigDecimal distanceKm
+        BigDecimal distanceKm,
+        Boolean hasClusters
 ) {
 }

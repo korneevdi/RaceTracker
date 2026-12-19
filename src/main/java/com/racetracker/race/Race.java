@@ -23,6 +23,9 @@ public class Race {
     @Column(name = "distance_km", nullable = false, precision = 6, scale = 3)
     private BigDecimal distanceKm;
 
+    @Column(name = "has_clusters", nullable = false)
+    private Boolean hasClusters;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "event_id", nullable = false)
     private Event event;
@@ -44,6 +47,10 @@ public class Race {
 
     public BigDecimal getDistanceKm() {
         return distanceKm;
+    }
+
+    public Boolean getHasClusters() {
+        return hasClusters;
     }
 
     public Event getEvent() {
