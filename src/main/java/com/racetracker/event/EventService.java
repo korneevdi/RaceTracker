@@ -1,6 +1,7 @@
 package com.racetracker.event;
 
 import com.racetracker.race.Race;
+import com.racetracker.race.RaceMapper;
 import com.racetracker.race.RaceResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -42,13 +43,7 @@ public class EventService {
                         Race::getDistanceKm,
                         Comparator.reverseOrder()
                 ))
-                .map(race -> new RaceResponse(
-                        race.getId(),
-                        race.getName(),
-                        race.getStartTime(),
-                        race.getDistanceKm(),
-                        race.getHasClusters()
-                ))
+                .map(RaceMapper::toResponse)
                 .toList();
 
         return new EventResponse(

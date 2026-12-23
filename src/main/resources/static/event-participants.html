@@ -6,6 +6,8 @@
     <title>Event participants</title>
     <link rel="stylesheet" href="/css/common.css">
     <link rel="stylesheet" href="/css/event.css">
+    <link rel="stylesheet" href="/css/participants.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
 </head>
 <body>
 
@@ -32,6 +34,75 @@
                 </header>
             </div>
 
+            <section class="participants-section">
+
+                <h2>Registered participants</h2>
+
+                <div class="participants-filters">
+
+                    <div class="participants-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                                type="search"
+                                id="participant-search"
+                                aria-label="Search participants"
+                                placeholder="Search participants..."
+                        >
+
+                    </div>
+
+                    <select id="race-filter" aria-label="Filter by race">
+                        <option value="">All races</option>
+                    </select>
+
+                    <select id="sex-filter" aria-label="Filter by sex">
+                        <option value="">All sexes</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                    </select>
+
+                </div>
+
+                <p class="participants-count" id="participants-count">1 participant</p>
+
+                <div class="participants-table-container">
+
+                    <table class="participants-table">
+
+                        <thead>
+                        <tr>
+                            <th>Bib</th>
+                            <th>First name</th>
+                            <th>Last name</th>
+                            <th>Sex</th>
+                            <th>Country</th>
+                            <th>Club</th>
+                            <th>Race</th>
+                            <th>Wave</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="participants-table-body">
+                        <tr>
+                            <td>1001</td>
+                            <td>Thomas</td>
+                            <td>Müller</td>
+                            <td>M</td>
+                            <td>Germany</td>
+                            <td>Berlin Runners</td>
+                            <td>10K</td>
+                            <td>A</td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
         </section>
 
     </div>
@@ -42,10 +113,7 @@
 <script src="/js/header.js"></script>
 <script src="/js/event-common.js"></script>
 <script src="/js/event-sidebar.js"></script>
-
-<script>
-    initEventPage()
-</script>
+<script src="/js/event-participants.js"></script>
 
 </body>
 </html>
